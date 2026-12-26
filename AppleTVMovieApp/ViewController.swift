@@ -133,7 +133,7 @@ final class ViewController: UIViewController, UICollectionViewDelegate {
     }
 
     private func configureHeader() {
-        setEyebrow("Movies")
+        setEyebrow("The Movie Database")
 
         screenTitleLabel.text = "Movies"
         screenTitleLabel.font = UIFont.systemFont(ofSize: 64, weight: .bold)

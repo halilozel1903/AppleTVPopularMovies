@@ -42,6 +42,7 @@
 		A1F0003223197D2000735BEB /* CastMemberCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastMemberCell.swift; sourceTree = "<group>"; };
 		A1F0004223197D3000735BEB /* MetadataChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataChip.swift; sourceTree = "<group>"; };
 		A1F0005223197D4000735BEB /* StatusPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPanel.swift; sourceTree = "<group>"; };
+		C0F1600123197D5000735BEB /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,6 +59,7 @@
 		29D4224A23196C5D00735BEB = {
 			isa = PBXGroup;
 			children = (
+				C0F1600123197D5000735BEB /* Config.xcconfig */,
 				29D4225523196C5D00735BEB /* AppleTVMovieApp */,
 				29D4225423196C5D00735BEB /* Products */,
 			);
@@ -299,10 +301,10 @@
 		};
 		29D4226323196C5E00735BEB /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1600123197D5000735BEB /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = P53LDPVMNS;
 				INFOPLIST_FILE = AppleTVMovieApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -310,17 +312,17 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.AppleTVMovieApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 3;
 			};
 			name = Debug;
 		};
 		29D4226423196C5E00735BEB /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1600123197D5000735BEB /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = P53LDPVMNS;
 				INFOPLIST_FILE = AppleTVMovieApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -328,7 +330,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.AppleTVMovieApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 3;
 			};
 			name = Release;

@@ -9,20 +9,20 @@
 import UIKit
 
 final class MovieDetailViewController: UIViewController, UICollectionViewDelegate {
-    private enum DetailSection: Hashable {
+    private enum DetailSection: Hashable, Sendable {
         case summary
         case cast
         case similar
     }
 
-    private enum DetailItem: Hashable {
+    private enum DetailItem: Hashable, Sendable {
         case summary
         case person(CastMember)
         case similar(Movie)
         case note(DetailNote)
     }
 
-    private enum DetailNote: Hashable {
+    private enum DetailNote: Hashable, Sendable {
         case castEmpty
         case castFailed
         case similarEmpty

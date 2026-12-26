@@ -8,7 +8,7 @@
 
 import UIKit
 
-private struct RailPlacement: Hashable {
+private struct RailPlacement: Hashable, Sendable {
     let rail: MovieRail
     let movie: Movie
 

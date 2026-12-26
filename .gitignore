@@ -1,5 +1,9 @@
 .DS_Store
-DerivedData/
 build/
+DerivedData/
 xcuserdata/
 *.xcuserstate
+Secrets.xcconfig
+/screenshots/
+.github/ui-tests/UITests.xcodeproj/
+.build/

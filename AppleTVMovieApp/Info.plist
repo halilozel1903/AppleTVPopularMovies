@@ -47,7 +47,7 @@
 		<string>arm64</string>
 	</array>
 	<key>TMDBAPIKey</key>
-	<string></string>
+	<string>$(TMDB_API_KEY)</string>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
 </dict>

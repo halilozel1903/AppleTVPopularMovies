@@ -1,97 +1,70 @@
 # Apple TV Popular Movies
 
-A dark tvOS shelf for movies on [TMDb](https://www.themoviedb.org/). The catalog is a set of horizontal rails. Focus a poster to read the year, rating, and a short overview. Open it for the director, the cast, and similar titles.
+[![CI](https://github.com/halilozel1903/AppleTVPopularMovies/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/AppleTVPopularMovies/actions/workflows/ci.yml)
+![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+![UIKit](https://img.shields.io/badge/UI-UIKit-0A84FF)
+![tvOS 18+](https://img.shields.io/badge/tvOS-18%2B-000000?logo=apple&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The catalog and the detail page are what you see in the tvOS simulator after you put your own TMDb key in `Info.plist`.
+Browse the movies of [TMDb](https://www.themoviedb.org/) on your Apple TV: popular, top rated, now playing and upcoming.
 
-## Technologies
+## Features
 
-| | |
-| --- | --- |
-| Platform | tvOS 18 |
-| UI | UIKit, built in code. No storyboards |
-| Layout | `UICollectionView` compositional layout, one shelf per section |
-| Focus | tvOS focus engine, scale and a focus ring |
-| Networking | `async`/`await` `URLSession` |
-| Models | `Decodable` |
-| Images | TMDb image CDN, decoded off the main thread |
-| Data | TMDb API v3 |
+- Four rails of posters. The movie in focus fills the top of the screen with its backdrop, year, rating and story.
+- A page for each movie with the director, the cast with photos, and similar movies to continue with.
+- Cards grow and get a ring when they have the focus, and the rails remember where you were.
+- Clear screens for loading, for an empty answer, for no connection and for a missing key, with a button to try again.
+- VoiceOver labels for posters and people.
+- UIKit in code: no storyboards and no packages.
 
-TMDb endpoints:
+## Run it
 
-- `/movie/popular`
-- `/movie/top_rated`
-- `/movie/now_playing`
-- `/movie/upcoming`
-- `/movie/{id}`
-- `/movie/{id}/credits`
-- `/movie/{id}/similar`
-- Poster and profile images from the TMDb image base URL
+You need Xcode 16 or later and a free TMDb key.
 
-There are no third-party packages.
+1. Create a key at [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api).
+2. Create the file `Secrets.xcconfig` next to `Config.xcconfig`, with this line:
 
-## Add your key
+   ```
+   TMDB_API_KEY = your key
+   ```
 
-This repository does not ship a TMDb key. `TMDBAPIKey` in `AppleTVMovieApp/Info.plist` is an empty placeholder. Paste your own v3 key there before you run the app. Create one at [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api).
+3. Open `AppleTVMovieApp.xcodeproj`, choose an Apple TV simulator and press Run.
 
-If the value is still empty, the catalog asks you to add it. Do not commit your key.
+Git ignores `Secrets.xcconfig`, so your key stays on your Mac. Without a key, the app starts and tells you what is missing:
 
-## What you get
-
-- Four rails: Popular, Top Rated, Now Playing, and Upcoming. Each shelf scrolls sideways. Moving vertically switches rails.
-- A backdrop behind the focused title, with year and rating chips
-- Focus that scales the poster and draws a ring
-- A detail page with the poster, title, year, rating, and overview
-- The director, and a cast row with names and profile photos when TMDb sends them
-- A similar-movies shelf. Selecting a poster opens that movie
-- **Movies**, or the remote Menu button, returns to the previous screen
-- Loading, empty, and error panels, with **Try Again**
-
-## Run
-
-You need macOS, Xcode 16 or later, and the tvOS 18 SDK. The Apple TV simulator is enough.
-
-1. Clone the repository and open `AppleTVMovieApp.xcodeproj`.
-2. Paste your TMDb key into `TMDBAPIKey`.
-3. Select the **AppleTVMovieApp** scheme and an Apple TV destination.
-4. If signing fails, choose your Development Team. Signing is automatic.
-
-In the simulator, the arrow keys move and Return opens the focused title. On a remote, swipe and press. Menu goes back.
+| The first start, before you add a key |
+| :---: |
+| <img src="docs/screenshots/add-key.png" width="220" alt="The first start, before you add a key"> |
 
 ## How it is built
 
-`SceneDelegate` owns a navigation stack with a hidden bar. `ViewController` loads the four lists together and lays them out as orthogonal shelves. Selecting a poster pushes `MovieDetailViewController`, which loads the movie, its credits, and similar titles in parallel. `ImageLoader` caches posters, backdrops, and profile photos. The deployment target is tvOS 18. Traffic is HTTPS only.
+| Part | What is in it |
+|---|---|
+| [`MovieService.swift`](AppleTVMovieApp/MovieService.swift) | The TMDb client, with `async`/`await` |
+| [`Movie.swift`](AppleTVMovieApp/Movie.swift) | Movies, cast, crew and the addresses of the images |
+| [`ViewController.swift`](AppleTVMovieApp/ViewController.swift) | The rails, with a compositional layout and a diffable data source |
+| [`MovieDetailViewController.swift`](AppleTVMovieApp/MovieDetailViewController.swift) | The page of a movie. It loads the details, the credits and similar movies at the same time |
+| [`ImageLoader.swift`](AppleTVMovieApp/ImageLoader.swift) | Images with a memory cache, decoded off the main thread |
+| [`StatusPanel.swift`](AppleTVMovieApp/StatusPanel.swift) | Loading, empty and error screens |
+| [`Tests`](Tests/TMDbTests.swift) | Tests of the client and the models |
+| [`.github/ui-tests`](.github/ui-tests/Tests) | Tests that use the app with a remote in the simulator |
 
-```text
-AppleTVMovieApp/
-  AppDelegate.swift                 entry
-  SceneDelegate.swift               window and navigation
-  ViewController.swift              rails, hero, catalog states
-  MovieDetailViewController.swift   detail, cast, similar, detail states
-  MovieCell.swift                   poster card and focus ring
-  CastMemberCell.swift              cast photo, name, and role
-  MovieInfoCell.swift               poster, chips, overview, director
-  RailHeaderView.swift              shelf title
-  MetadataChip.swift                year and rating chips
-  StatusPanel.swift                 loading, empty, and error
-  Movie.swift                       movie, credits, and image URLs
-  MovieService.swift                TMDb lists, detail, credits, similar
-  ImageLoader.swift                 image cache, decode off the main thread
-  Theme.swift                       color, type, and metrics
-  Info.plist                        your API key, scenes, launch color
-  Assets.xcassets                   icon, top shelf, backdrop
+The client and the models don't import UIKit, so their tests also run on Linux:
+
+```bash
+swift test
 ```
+
+CI builds the app without a key. With a repository secret named `TMDB_API_KEY`, it also browses the live catalog.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
 ## License
 
-MIT License
+The code is available under the [MIT License](LICENSE).
 
-Copyright (c) 2022 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-Movie data and posters come from TMDb. This product uses the TMDb API but is not endorsed or certified by TMDb.
+This product uses the TMDb API but is not endorsed or certified by TMDb. The movie data and the images come from TMDb.

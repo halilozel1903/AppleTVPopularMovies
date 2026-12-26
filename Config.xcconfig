@@ -1,0 +1,4 @@
+// The key stays out of the repository: write it in Secrets.xcconfig, which Git ignores.
+// TMDB_API_KEY = your key
+TMDB_API_KEY =
+#include? "Secrets.xcconfig"

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  client:
+    name: Test the TMDb client
+    runs-on: ubuntu-latest
+    container: swift:6.4
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+
+  launch:
+    name: Build and test on a simulator
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/scripts/test.sh
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }} # optional
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/

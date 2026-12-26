@@ -7,6 +7,9 @@
 //
 
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking // Linux, where CI runs the tests
+#endif
 
 enum MovieServiceError: LocalizedError, Sendable {
     case missingAPIKey
@@ -16,7 +19,7 @@ enum MovieServiceError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .missingAPIKey:
-            return "Add a TMDb API key to TMDBAPIKey in Info.plist."
+            return "Write TMDB_API_KEY = your key in Secrets.xcconfig and run the app again."
         case .server(let statusCode):
             return "The movie service returned an error (\(statusCode))."
         case .invalidResponse:
@@ -51,19 +54,19 @@ struct MovieService: Sendable {
         let url = baseURL
             .appendingPathComponent("movie")
             .appendingPathComponent(rail.endpoint)
-        return try await decode(MoviePage.self, from: try await fetch(url)).results
+        return try decode(MoviePage.self, from: try await fetch(url)).results
     }
 
     func movieDetails(id: Int) async throws -> Movie {
-        try await decode(Movie.self, from: try await fetch(try movieURL(id: id)))
+        try decode(Movie.self, from: try await fetch(try movieURL(id: id)))
     }
 
     func credits(for id: Int) async throws -> MovieCredits {
-        try await decode(MovieCredits.self, from: try await fetch(try movieURL(id: id, suffix: "credits")))
+        try decode(MovieCredits.self, from: try await fetch(try movieURL(id: id, suffix: "credits")))
     }
 
     func similarMovies(to id: Int) async throws -> [Movie] {
-        try await decode(MoviePage.self, from: try await fetch(try movieURL(id: id, suffix: "similar"))).results
+        try decode(MoviePage.self, from: try await fetch(try movieURL(id: id, suffix: "similar"))).results
     }
 
     private func movieURL(id: Int, suffix: String? = nil) throws -> URL {

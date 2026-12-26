@@ -12,6 +12,7 @@ enum ImageLoadError: Error, Sendable {
     case invalidData
 }
 
+@MainActor
 final class ImageLoader {
     static let shared = ImageLoader()
 

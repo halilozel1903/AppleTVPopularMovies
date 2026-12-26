@@ -32,7 +32,9 @@ You need Xcode 16 or later and a free TMDb key.
 
 Git ignores `Secrets.xcconfig`, so your key stays on your Mac. Without a key, the app starts and tells you what is missing:
 
-<!-- shots -->
+| The first start, before you add a key |
+| :---: |
+| <img src="docs/screenshots/add-key.png" width="220" alt="The first start, before you add a key"> |
 
 ## How it is built
 
